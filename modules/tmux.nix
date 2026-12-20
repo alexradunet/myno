@@ -17,5 +17,20 @@
       clock24 = true;
       extraConfig = builtins.readFile ./tmux.conf;
     };
+
+    # Auto-attach tmux on tty1 login, ported from balaur-os's bash/vt.sh:
+    #   tty1  tmux session `main`, the main interface; detaching or closing
+    #         it logs out (the `&& exit`)
+    #   tty2+ a plain shell (nothing here)
+    # Guards keep SSH sessions and nested shells unaffected: interactive
+    # login shell only, not already inside tmux, and only on VT 1.
+    # On failure (no tmux server etc.) it stays in a shell to fix it.
+    programs.bash.interactiveShellInit = ''
+      if [ -z "''${TMUX-}" ] && [[ $- == *i* ]] && shopt -q login_shell; then
+        case "''${XDG_VTNR-}" in
+          1) tmux new-session -A -s main && exit ;;
+        esac
+      fi
+    '';
   };
 }
