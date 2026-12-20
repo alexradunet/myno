@@ -4,6 +4,23 @@
   nixos.modules.host = { pkgs, ... }: {
     services.kmscon = {
       enable = true;
+      # libtsm 4.8.1 over the 4.8.0 our pinned nixpkgs ships: 4.8.0 conflates
+      # the mouse tracking/motion/encoding DECSET modes into shared variables,
+      # so tmux's enable order (1006h first, then 1000h/1002h/1003h) leaves it
+      # in VT200 mode, which drops all mouse-motion events — drag-select works
+      # nowhere. 4.8.1 (PR #75) keeps the modes independent. Drop this override
+      # once the pinned nixpkgs revision includes 4.8.1.
+      package = pkgs.kmscon.override {
+        libtsm = pkgs.libtsm.overrideAttrs (old: {
+          version = "4.8.1";
+          src = pkgs.fetchFromGitHub {
+            owner = "kmscon";
+            repo = "libtsm";
+            tag = "v4.8.1";
+            hash = "sha256-hNs+GRIU2wOdzszsSycvLXba3zGqGcEPYovsFAkeWOw=";
+          };
+        });
+      };
       # Take the console keymap from services.xserver.xkb.
       useXkbConfig = true;
       # Console font (family name as known to fontconfig).
