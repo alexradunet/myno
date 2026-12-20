@@ -10,6 +10,14 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     # Mistral Vibe CLI, pinned from the upstream repo's own flake.
     mistral-vibe.url = "github:mistralai/mistral-vibe";
+    # barec, the minimal agent harness this config is built around, from the
+    # sibling checkout /home/alex/barec, which carries its Nix packaging
+    # (flake.nix). Absolute path, not ../barec: this flake is evaluated from
+    # its git tree in the store, where a relative input would not resolve.
+    # It follows this flake's nixpkgs, so no second nixpkgs is locked. Switch
+    # the URL to github:alexradunet/barec once the packaging is pushed upstream.
+    barec.url = "path:/home/alex/barec";
+    barec.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs@{ flake-parts, ... }:

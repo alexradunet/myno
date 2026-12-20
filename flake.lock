@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "barec": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797800522,
+        "narHash": "sha256-JXv1Cz9fjvibZELoJhP0oQ/c7gmEWbIOet1xs/6TSvU=",
+        "path": "/home/alex/barec",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/alex/barec",
+        "type": "path"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1790899423,
@@ -154,6 +171,7 @@
     },
     "root": {
       "inputs": {
+        "barec": "barec",
         "flake-parts": "flake-parts",
         "mistral-vibe": "mistral-vibe",
         "nixpkgs": "nixpkgs_2"

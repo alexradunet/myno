@@ -23,6 +23,8 @@ modules/           one feature per file, auto-imported recursively (dendritic pa
 
 The official AI agent for this configuration is [barec](https://github.com/alexradunet/barec) — an extremely minimal, low-footprint agent harness: one small C program that gives a local model a shell and gets out of the way. It embodies the same principle as this repo: a Unix tool, not a platform.
 
+It is installed declaratively like any other package: `modules/barec.nix` applies the overlay of the `barec` flake input, which points at the sibling checkout `/home/alex/barec` (that checkout carries the Nix packaging — `flake.nix` with the package, a dev shell and the overlay — until it is pushed upstream and the input can switch to `github:alexradunet/barec`).
+
 ## Rebuild
 
 ```sh
