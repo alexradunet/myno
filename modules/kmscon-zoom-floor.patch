@@ -1,0 +1,32 @@
+Lower the runtime zoom-out floor from 10px to 4px.
+
+kmscon's zoom_out() (src/terminal.c) refuses to shrink the font below 10px:
+    if (term->font_size - term->font->increase_step < 10) return;
+On this 3440x1440 panel 10px still leaves the terminal grid coarse for
+term.everything's chafa rendering. At 4px the cell is ~2x4px, giving a
+~1720x360 cell grid whose octant subpixels (2x4 per cell) approach the
+panel's native resolution.
+
+Runtime zoom is per-VT, so this only affects VTs where the user zooms out
+(e.g. a dedicated tty2 for the term.everything panel); tty1 stays at the
+configured 18px. The NixOS module sets restartIfChanged=false on
+kmsconvt@, so deploying this patch does not restart the running tty1
+console; newly spawned VTs get the patched binary.
+
+This is a local feature patch, not a version backport: unlike the 10.1.3
+and libtsm 4.8.1 overrides it will not become redundant when the pinned
+nixpkgs advances. Rebase it onto future kmscon tags when bumping.
+
+diff --git a/src/terminal.c b/src/terminal.c
+index 4b7c102..b18f478 100644
+--- a/src/terminal.c
++++ b/src/terminal.c
+@@ -945,7 +945,7 @@ static void zoom_out(struct kmscon_terminal *term)
+ 
+ 	if (term->font_size <= term->font->increase_step)
+ 		return;
+-	if (term->font_size - term->font->increase_step < 10)
++	if (term->font_size - term->font->increase_step < 4)
+ 		return;
+ 	new_size = term->font_size - term->font->increase_step;
+ 	if (font_set(term, new_size))

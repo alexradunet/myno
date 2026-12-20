@@ -34,6 +34,13 @@
           tag = "v10.1.3";
           hash = "sha256-2iot/EFBMbYVIJEFV+3LBC22cbexuwQdVR6dopADRqg=";
         };
+        # Local feature patch, not a backport: lowers the runtime zoom-out
+        # floor from 10px to 4px so a dedicated VT (tty2) can render
+        # term.everything at near-native panel detail. See the header of
+        # ./kmscon-zoom-floor.patch; rebase it when bumping kmscon.
+        # restartIfChanged=false on kmsconvt@ (NixOS module) keeps the
+        # running tty1 console on the old binary across the switch.
+        patches = (old.patches or [ ]) ++ [ ./kmscon-zoom-floor.patch ];
       });
       # Take the console keymap from services.xserver.xkb.
       useXkbConfig = true;
