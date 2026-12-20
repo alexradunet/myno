@@ -4,13 +4,19 @@
   nixos.modules.host = { pkgs, ... }: {
     services.kmscon = {
       enable = true;
+      # kmscon 10.1.3 over the 10.1.2 our pinned nixpkgs ships: backported
+      # fixes only, among them redrawing the frame when a pageflip fails and
+      # recreating the shared HW cursor on VT activation — both visible
+      # glitches on a console-only machine. nixpkgs master already packages
+      # 10.1.3 with this exact src hash; drop the override once the pinned
+      # revision includes it.
       # libtsm 4.8.1 over the 4.8.0 our pinned nixpkgs ships: 4.8.0 conflates
       # the mouse tracking/motion/encoding DECSET modes into shared variables,
       # so tmux's enable order (1006h first, then 1000h/1002h/1003h) leaves it
       # in VT200 mode, which drops all mouse-motion events — drag-select works
       # nowhere. 4.8.1 (PR #75) keeps the modes independent. Drop this override
       # once the pinned nixpkgs revision includes 4.8.1.
-      package = pkgs.kmscon.override {
+      package = (pkgs.kmscon.override {
         libtsm = pkgs.libtsm.overrideAttrs (old: {
           version = "4.8.1";
           src = pkgs.fetchFromGitHub {
@@ -20,11 +26,27 @@
             hash = "sha256-hNs+GRIU2wOdzszsSycvLXba3zGqGcEPYovsFAkeWOw=";
           };
         });
-      };
+      }).overrideAttrs (old: {
+        version = "10.1.3";
+        src = pkgs.fetchFromGitHub {
+          owner = "kmscon";
+          repo = "kmscon";
+          tag = "v10.1.3";
+          hash = "sha256-2iot/EFBMbYVIJEFV+3LBC22cbexuwQdVR6dopADRqg=";
+        };
+      });
       # Take the console keymap from services.xserver.xkb.
       useXkbConfig = true;
       # Console font (family name as known to fontconfig).
       config.font-name = "Hack Nerd Font Mono";
+      # Explicit size instead of auto: auto picks 12px on this 3440x1440
+      # panel (a 573x130 terminal), too small to read comfortably; 18px
+      # (cell 10x18, 344x80) matches where Ctrl+plus zooming converges.
+      # Runtime zoom shortcuts keep working on top of this.
+      config.font-size = 18;
+      # Scrollback buffer: the 1000-line default is tight for build logs
+      # and long command output on the console.
+      config.sb-size = 10000;
       # Catppuccin Mocha palette, ported from balaur-os. Shared with the tmux
       # theme in modules/tmux.conf, so console, tmux and apps agree.
       # Light variants equal the normal ones (as in the upstream scheme);
