@@ -1,11 +1,12 @@
 # barec, the minimal local-model agent harness, from the sibling checkout
-# (flake input `barec`, path:/home/alex/barec, which carries its flake.nix). Its
-# overlay provides pkgs.barec; install it for alex so the `barec` command
-# is always available, the same way mistral-vibe is installed.
+# (flake input `barec`, path:/home/alex/barec, which carries its flake.nix).
+# Its flake ships a NixOS module, so the whole integration is importing it
+# and enabling it; the module installs the flake's own package system-wide,
+# the same way mistral-vibe is installed.
 { inputs, ... }:
 {
-  nixos.modules.host = { pkgs, ... }: {
-    nixpkgs.overlays = [ inputs.barec.overlays.default ];
-    users.users.alex.packages = [ pkgs.barec ];
+  nixos.modules.host = { ... }: {
+    imports = [ inputs.barec.nixosModules.default ];
+    programs.barec.enable = true;
   };
 }
