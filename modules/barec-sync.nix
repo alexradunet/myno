@@ -128,6 +128,18 @@ in
             params.maxAge = "31536000"; # 365 days; the REST API uses seconds.
           };
         };
+        folders.wiki = {
+          id = "alex-wiki";
+          label = "Myno wiki";
+          path = "/myno/wiki";
+          devices = [ "balaur" "zmeu" ];
+          versioning = {
+            type = "staggered";
+            fsPath = "${stateHome}/syncthing/versions/wiki";
+            cleanupIntervalS = 3600;
+            params.maxAge = "31536000"; # 365 days; the REST API uses seconds.
+          };
+        };
       };
     };
 

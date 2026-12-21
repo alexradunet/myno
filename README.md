@@ -35,6 +35,7 @@ Both hosts use the same workspace layout:
 `modules/workspace.nix` creates the directories and memory symlink declaratively.
 The Git checkouts remain normal mutable clones; NixOS does not own their contents.
 The real memory stays in Barec’s Syncthing folder so sharing is not interrupted.
+`modules/barec-sync.nix` also shares `/myno/wiki` between both hosts.
 
 ## Hosts
 
