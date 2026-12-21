@@ -19,14 +19,31 @@ modules/           one feature per file, auto-imported recursively (dendritic pa
 
 `flake.nix` contains a tiny `importTree` function: every `.nix` file under `modules/`, recursively, becomes a top-level module. File paths only name features — there is no registry, no manual import list, nothing to keep in sync.
 
+## Workspace
+
+Both hosts use the same workspace layout:
+
+```text
+/myno/
+├── repos/
+│   ├── myno/   # this repository
+│   └── barec/  # Barec source
+├── memory -> /home/alex/.config/barec/memory
+└── wiki/
+```
+
+`modules/workspace.nix` creates the directories and memory symlink declaratively.
+The Git checkouts remain normal mutable clones; NixOS does not own their contents.
+The real memory stays in Barec’s Syncthing folder so sharing is not interrupted.
+
 ## Hosts
 
 Two NixOS configurations are assembled from the modules:
 
 | Host     | Machine                                      | Rebuild command                          |
 |----------|----------------------------------------------|------------------------------------------|
-| `balaur` | Headless server (Ryzen AI 9 HX 370, Radeon 890M) | `sudo nixos-rebuild switch --flake .#balaur` |
-| `zmeu`   | Laptop (hardware config pending install)     | `sudo nixos-rebuild switch --flake .#zmeu`   |
+| `balaur` | Headless server (Ryzen AI 9 HX 370, Radeon 890M) | `sudo nixos-rebuild switch --flake /myno/repos/myno#balaur` |
+| `zmeu`   | Laptop (hardware config pending install)     | `sudo nixos-rebuild switch --flake /myno/repos/myno#zmeu`   |
 
 Each host is assembled from two module attributes:
 
@@ -51,8 +68,8 @@ It is installed declaratively like any other package: `modules/barec.nix` import
 
 ```sh
 # balaur (this desktop)
-sudo nixos-rebuild switch --flake .#balaur
+sudo nixos-rebuild switch --flake /myno/repos/myno#balaur
 
 # zmeu (laptop, after installation)
-sudo nixos-rebuild switch --flake .#zmeu
+sudo nixos-rebuild switch --flake /myno/repos/myno#zmeu
 ```
