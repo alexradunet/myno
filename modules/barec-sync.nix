@@ -1,4 +1,5 @@
-# Share Barec's configuration and memory, never its credentials or conversations.
+# Share Barec's configuration and memory as separate Syncthing folders,
+# never its credentials or conversations.
 { lib, ... }:
 let
   # Public device IDs; the corresponding private keys never leave each host.
@@ -107,7 +108,7 @@ in
         ) deviceIDs;
         folders.barec = {
           id = "alex-barec-config";
-          label = "Barec config and memory";
+          label = "Barec config";
           path = "/home/alex/.config/barec";
           devices = [ "balaur" "zmeu" ];
           ignorePatterns = [
@@ -116,6 +117,7 @@ in
             "/secrets.env"
             "/.env"
             "/sessions"
+            "/memory" # lived here before programs.barec.memoryDir moved it to /myno/memory
             ".stversions"
             "*.key"
             "*.pem"
@@ -124,6 +126,18 @@ in
           versioning = {
             type = "staggered";
             fsPath = "${stateHome}/syncthing/versions/barec";
+            cleanupIntervalS = 3600;
+            params.maxAge = "31536000"; # 365 days; the REST API uses seconds.
+          };
+        };
+        folders.barec-memory = {
+          id = "alex-barec-memory";
+          label = "Barec memory";
+          path = "/myno/memory";
+          devices = [ "balaur" "zmeu" ];
+          versioning = {
+            type = "staggered";
+            fsPath = "${stateHome}/syncthing/versions/memory";
             cleanupIntervalS = 3600;
             params.maxAge = "31536000"; # 365 days; the REST API uses seconds.
           };

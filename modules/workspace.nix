@@ -1,5 +1,6 @@
-# Alex's shared workspace. Keep the real Barec memory in its Syncthing folder;
-# /myno/memory is only a convenient view, so synchronization keeps working.
+# Alex's shared workspace. /myno/memory is a real directory, not a symlink:
+# programs.barec.memoryDir (modules/barec.nix) points Barec at it, and it
+# synchronizes as its own Syncthing folder (modules/barec-sync.nix).
 { ... }:
 {
   nixos.modules.common = {
@@ -7,7 +8,7 @@
       "d /myno 0755 alex users - -"
       "d /myno/repos 0755 alex users - -"
       "d /myno/wiki 0755 alex users - -"
-      "L+ /myno/memory - - - - /home/alex/.config/barec/memory"
+      "d /myno/memory 0755 alex users - -"
     ];
   };
 }
