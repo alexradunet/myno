@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797802677,
-        "narHash": "sha256-L7R2EuwI4jAsxTSYgQXuAatH1TWIDTceFHC5dEA+WYI=",
+        "lastModified": 1797849875,
+        "narHash": "sha256-i/PRX1jKnj0HHdpVa4YTKVcGspsMsHfbFp9R4aI/vaY=",
         "owner": "alexradunet",
         "repo": "barec",
-        "rev": "ba28709d0a14b9528d9d307baf086a9e3f778918",
+        "rev": "13cbc8d4fde74106659feeb503f7a781408c4a27",
         "type": "github"
       },
       "original": {
