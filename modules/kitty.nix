@@ -1,5 +1,6 @@
 # Kitty terminal emulator for zmeu, replacing Ghostty.
-# Config lives in ~/.config/kitty/kitty.conf (per-user, not declarative yet).
+# System defaults live in /etc/xdg/kitty/kitty.conf (./kitty.conf); a per-user
+# ~/.config/kitty/kitty.conf overrides them.
 #
 # xdg-terminal-exec + /etc/xdg/xdg-terminals.list below: GLib launches desktop
 # entries with Terminal=true (e.g. Helix.desktop) by searching PATH for a
@@ -30,6 +31,11 @@
       pkgs.kitty
       pkgs.xdg-terminal-exec
     ];
+
+    # Match balaur's console font and supply tmux's Powerline/Nerd Font glyphs.
+    fonts.packages = [ pkgs.nerd-fonts.hack ];
+
+    environment.etc."xdg/kitty/kitty.conf".text = builtins.readFile ./kitty.conf;
 
     # Default terminal for Terminal=true desktop entries (proposed XDG Default
     # Terminal Execution spec). /etc/xdg leads XDG_CONFIG_DIRS in the GNOME
