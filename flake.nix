@@ -14,7 +14,7 @@
     # upstream repo, which carries its Nix packaging (flake.nix with the
     # package, dev shell, overlay and NixOS module). It follows this flake's
     # nixpkgs, so no second nixpkgs is locked.
-    barec.url = "github:alexradunet/barec/a62836293d64fe232d03e0c0d6ce493980ccd33c";
+    barec.url = "github:alexradunet/barec/4d057b1";
     barec.inputs.nixpkgs.follows = "nixpkgs";
   };
 
