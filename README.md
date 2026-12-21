@@ -30,17 +30,17 @@ Both hosts use the same workspace layout:
 │   └── barec/  # Barec source
 ├── memory/     # Barec memory, a real directory
 ├── agents/     # Barec global AGENTS.md, a real directory
+├── skills/     # Barec global skills, shared by Syncthing
 └── wiki/
 ```
 
 `modules/workspace.nix` creates the directories declaratively; memory and agents are real
 directories, not symlinks. `modules/barec.nix` points Barec at them through
-`programs.barec.memoryDir` and `programs.barec.agentsFile`, and
-`modules/barec-sync.nix` synchronizes them as their own Syncthing folders
-(`alex-barec-memory` and `alex-barec-agents`), separate from the Barec config
-folder, which explicitly ignores `/memory`. The Git checkouts remain normal
-mutable clones; NixOS does not own their contents.
-`modules/barec-sync.nix` also shares `/mynos/wiki` between both hosts.
+`programs.barec.memoryDir`, `programs.barec.agentsFile`, and `programs.barec.skillsDir`,
+separate from the Barec config folder, which explicitly ignores `/memory` and `/skills`. The Git
+checkouts remain normal mutable clones; NixOS does not own their contents. `modules/barec-sync.nix` also
+shares `/mynos/wiki` and `/mynos/skills` between both hosts.
+`modules/barec-sync.nix` also shares `/mynos/wiki` and `/mynos/skills` between both hosts.
 
 ## Hosts
 

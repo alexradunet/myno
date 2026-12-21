@@ -7,17 +7,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1797865449,
-        "narHash": "sha256-M98srxkhWKg8CHCeILKuPzbKDDEjpoN1aiw6oSlOfuI=",
+        "lastModified": 1797880830,
+        "narHash": "sha256-JsMGma9663iqVmx0DUkIhjf7IZ65VDUlNDaOonfvGSA=",
         "owner": "alexradunet",
         "repo": "barec",
-        "rev": "36056c9f1db511fa56f97f741710226faf3089a1",
+        "rev": "3f0c7aea517bd270b9e42e0208c24c6b5dbe252e",
         "type": "github"
       },
       "original": {
         "owner": "alexradunet",
         "repo": "barec",
-        "rev": "36056c9f1db511fa56f97f741710226faf3089a1",
+        "rev": "3f0c7aea517bd270b9e42e0208c24c6b5dbe252e",
         "type": "github"
       }
     },

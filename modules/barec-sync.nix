@@ -1,6 +1,5 @@
-# Share Barec's configuration, memory and global instructions as separate Syncthing
-# folders,
-# never its credentials or conversations.
+# Share Barec configuration, memory, instructions, and skills in separate Syncthing folders;
+# never credentials or conversations.
 { lib, ... }:
 let
   # Public device IDs; the corresponding private keys never leave each host.
@@ -119,6 +118,7 @@ in
             "/.env"
             "/sessions"
             "/memory" # lived here before programs.barec.memoryDir moved it to /mynos/memory
+            "/skills" # global skills live in /mynos/skills and synchronize separately
             ".stversions"
             "*.key"
             "*.pem"
@@ -151,6 +151,18 @@ in
           versioning = {
             type = "staggered";
             fsPath = "${stateHome}/syncthing/versions/agents";
+            cleanupIntervalS = 3600;
+            params.maxAge = "31536000"; # 365 days; the REST API uses seconds.
+          };
+        };
+        folders.barec-skills = {
+          id = "alex-barec-skills";
+          label = "Barec global skills";
+          path = "/mynos/skills";
+          devices = [ "balaur" "zmeu" ];
+          versioning = {
+            type = "staggered";
+            fsPath = "${stateHome}/syncthing/versions/skills";
             cleanupIntervalS = 3600;
             params.maxAge = "31536000"; # 365 days; the REST API uses seconds.
           };
