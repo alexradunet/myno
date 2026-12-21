@@ -1,6 +1,6 @@
-# myno
+# mynos
 
-**My NixOS** — an absolutely minimal NixOS configuration, built to be driven entirely by AI agents.
+**MY NixOS** — an absolutely minimal NixOS configuration, built to be driven entirely by AI agents.
 
 ## Philosophy
 
