@@ -10,7 +10,7 @@
   nixos.modules.common = { ... }: {
     imports = [ inputs.barec.nixosModules.default ];
     programs.barec.enable = true;
-    programs.barec.memoryDir = "/myno/memory";
-    programs.barec.agentsFile = "/myno/agents/AGENTS.md";
+    programs.barec.memoryDir = "/mynos/memory";
+    programs.barec.agentsFile = "/mynos/agents/AGENTS.md";
   };
 }

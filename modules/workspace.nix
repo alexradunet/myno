@@ -5,11 +5,11 @@
 {
   nixos.modules.common = {
     systemd.tmpfiles.rules = [
-      "d /myno 0755 alex users - -"
-      "d /myno/repos 0755 alex users - -"
-      "d /myno/wiki 0755 alex users - -"
-      "d /myno/memory 0755 alex users - -"
-      "d /myno/agents 0755 alex users - -"
+      "d /mynos 0755 alex users - -"
+      "d /mynos/repos 0755 alex users - -"
+      "d /mynos/wiki 0755 alex users - -"
+      "d /mynos/memory 0755 alex users - -"
+      "d /mynos/agents 0755 alex users - -"
     ];
   };
 }

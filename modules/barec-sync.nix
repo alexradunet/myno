@@ -118,7 +118,7 @@ in
             "/secrets.env"
             "/.env"
             "/sessions"
-            "/memory" # lived here before programs.barec.memoryDir moved it to /myno/memory
+            "/memory" # lived here before programs.barec.memoryDir moved it to /mynos/memory
             ".stversions"
             "*.key"
             "*.pem"
@@ -134,7 +134,7 @@ in
         folders.barec-memory = {
           id = "alex-barec-memory";
           label = "Barec memory";
-          path = "/myno/memory";
+          path = "/mynos/memory";
           devices = [ "balaur" "zmeu" ];
           versioning = {
             type = "staggered";
@@ -146,7 +146,7 @@ in
         folders.barec-agents = {
           id = "alex-barec-agents";
           label = "Barec global instructions";
-          path = "/myno/agents";
+          path = "/mynos/agents";
           devices = [ "balaur" "zmeu" ];
           versioning = {
             type = "staggered";
@@ -157,8 +157,8 @@ in
         };
         folders.wiki = {
           id = "alex-wiki";
-          label = "Myno wiki";
-          path = "/myno/wiki";
+          label = "Mynos wiki";
+          path = "/mynos/wiki";
           devices = [ "balaur" "zmeu" ];
           versioning = {
             type = "staggered";

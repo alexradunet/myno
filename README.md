@@ -24,9 +24,9 @@ modules/           one feature per file, auto-imported recursively (dendritic pa
 Both hosts use the same workspace layout:
 
 ```text
-/myno/
+/mynos/
 ├── repos/
-│   ├── myno/   # this repository
+│   ├── mynos/   # this repository
 │   └── barec/  # Barec source
 ├── memory/     # Barec memory, a real directory
 ├── agents/     # Barec global AGENTS.md, a real directory
@@ -40,7 +40,7 @@ directories, not symlinks. `modules/barec.nix` points Barec at them through
 (`alex-barec-memory` and `alex-barec-agents`), separate from the Barec config
 folder, which explicitly ignores `/memory`. The Git checkouts remain normal
 mutable clones; NixOS does not own their contents.
-`modules/barec-sync.nix` also shares `/myno/wiki` between both hosts.
+`modules/barec-sync.nix` also shares `/mynos/wiki` between both hosts.
 
 ## Hosts
 
@@ -48,8 +48,8 @@ Two NixOS configurations are assembled from the modules:
 
 | Host     | Machine                                      | Rebuild command                          |
 |----------|----------------------------------------------|------------------------------------------|
-| `balaur` | Headless server (Ryzen AI 9 HX 370, Radeon 890M) | `sudo nixos-rebuild switch --flake /myno/repos/myno#balaur` |
-| `zmeu`   | Laptop (hardware config pending install)     | `sudo nixos-rebuild switch --flake /myno/repos/myno#zmeu`   |
+| `balaur` | Headless server (Ryzen AI 9 HX 370, Radeon 890M) | `sudo nixos-rebuild switch --flake /mynos/repos/mynos#balaur` |
+| `zmeu`   | Laptop (hardware config pending install)     | `sudo nixos-rebuild switch --flake /mynos/repos/mynos#zmeu`   |
 
 Each host is assembled from two module attributes:
 
@@ -74,8 +74,8 @@ It is installed declaratively like any other package: `modules/barec.nix` import
 
 ```sh
 # balaur (this desktop)
-sudo nixos-rebuild switch --flake /myno/repos/myno#balaur
+sudo nixos-rebuild switch --flake /mynos/repos/mynos#balaur
 
 # zmeu (laptop, after installation)
-sudo nixos-rebuild switch --flake /myno/repos/myno#zmeu
+sudo nixos-rebuild switch --flake /mynos/repos/mynos#zmeu
 ```
