@@ -55,8 +55,8 @@
       # Scrollback buffer: the 1000-line default is tight for build logs
       # and long command output on the console.
       config.sb-size = 10000;
-      # Catppuccin Mocha palette, ported from balaur-os. Shared with the tmux
-      # theme in modules/tmux.conf, so console, tmux and apps agree.
+      # Catppuccin Mocha palette. Shared with the tmux theme in
+      # modules/tmux.conf, so console, tmux and apps agree.
       # Light variants equal the normal ones (as in the upstream scheme);
       # dark-grey is used for dim text.
       config.palette = "custom";

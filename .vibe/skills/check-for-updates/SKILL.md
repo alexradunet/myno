@@ -1,9 +1,9 @@
 ---
 name: check-for-updates
-description: Load when working in the balaur NixOS config on anything package-related — before bumping or adding a package, when the user asks about updates, newer versions or new features, or when a tool warns that a newer version exists. Compares what is actually installed (flake pins plus local overrides) against the latest upstream release and proposes config changes that leverage the new features. Proposes only; edits after user confirmation.
+description: Load when working in the myno NixOS config on anything package-related — before bumping or adding a package, when the user asks about updates, newer versions or new features, or when a tool warns that a newer version exists. Compares what is actually installed (flake pins plus local overrides) against the latest upstream release and proposes config changes that leverage the new features. Proposes only; edits after user confirmation.
 ---
 
-# Check for updates (balaur)
+# Check for updates (myno)
 
 Before touching any package in this repo, establish three versions and report
 all three: **installed** (what the running system actually runs), **pinned**
@@ -21,7 +21,7 @@ just version bumps. Propose only; wait for confirmation before editing.
   `overrideAttrs`, `package =` and `fetchFromGitHub` before concluding anything.
 - Pinned nixpkgs version of a package:
   `nix eval --raw nixpkgs#<pkg>.version` (evaluates against the flake's lock).
-- The locked nixpkgs revision and date: `nix flake metadata /home/alex/balaur`
+- The locked nixpkgs revision and date: `nix flake metadata /home/alex/myno`
   or `flake.lock`. The flake is **deliberately pinned** ("so the first rebuild
   changes nothing") — do not run `nix flake update` or suggest it without
   explicit user approval; prefer targeted overrides.
@@ -70,7 +70,7 @@ just version bumps. Propose only; wait for confirmation before editing.
   `sudo -n nixos-rebuild dry-activate --flake .#balaur` and check the unit list:
   if kmscon, getty or the tmux server would restart, warn the user first.
 - The working invocation is
-  `sudo -n nixos-rebuild switch --flake /home/alex/balaur#balaur`
+  `sudo -n nixos-rebuild switch --flake /home/alex/myno#balaur`
   (plain `nixos-rebuild switch` without `--flake` and without sudo fails:
   it ignores the flake and activation needs root via systemd-run).
 - Never commit or push without being asked. Commit style: short imperative

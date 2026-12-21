@@ -1,10 +1,10 @@
 # Terminal multiplexer.
-# Config ported from balaur-os (Fedora): ./tmux.conf next to this file,
-# installed system-wide as /etc/tmux.conf. See that file's header for what
-# was deliberately not ported (barec/chawan/tmux-sixel helper scripts).
+# Raw config lives in ./tmux.conf next to this file, installed system-wide
+# as /etc/tmux.conf. See that file's header for what was deliberately not
+# ported (barec/chawan/tmux-sixel helper scripts).
 # Settings with dedicated NixOS options live here, not in tmux.conf:
 # terminal, baseIndex, historyLimit, escapeTime, clock24 (tmux's built-in
-# default is 24h, which balaur-os kept; the NixOS module default is 12h).
+# default is 24h; the NixOS module default is 12h).
 { ... }:
 {
   nixos.modules.common = { pkgs, ... }: {
@@ -31,7 +31,7 @@
       extraConfig = builtins.readFile ./tmux.conf;
     };
 
-    # Auto-attach tmux on tty1 login, ported from balaur-os's bash/vt.sh:
+    # Auto-attach tmux on tty1 login:
     #   tty1  tmux session `main`, the main interface; detaching or closing
     #         it logs out (the `&& exit`)
     #   tty2+ a plain shell (nothing here)
