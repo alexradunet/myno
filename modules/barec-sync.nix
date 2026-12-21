@@ -1,4 +1,5 @@
-# Share Barec's configuration and memory as separate Syncthing folders,
+# Share Barec's configuration, memory and global instructions as separate Syncthing
+# folders,
 # never its credentials or conversations.
 { lib, ... }:
 let
@@ -138,6 +139,18 @@ in
           versioning = {
             type = "staggered";
             fsPath = "${stateHome}/syncthing/versions/memory";
+            cleanupIntervalS = 3600;
+            params.maxAge = "31536000"; # 365 days; the REST API uses seconds.
+          };
+        };
+        folders.barec-agents = {
+          id = "alex-barec-agents";
+          label = "Barec global instructions";
+          path = "/myno/agents";
+          devices = [ "balaur" "zmeu" ];
+          versioning = {
+            type = "staggered";
+            fsPath = "${stateHome}/syncthing/versions/agents";
             cleanupIntervalS = 3600;
             params.maxAge = "31536000"; # 365 days; the REST API uses seconds.
           };
