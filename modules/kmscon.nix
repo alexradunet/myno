@@ -1,7 +1,7 @@
 # Console emulator: kmscon (userspace VT via KMS) instead of the in-kernel VT.
 { ... }:
 {
-  nixos.modules.host = { pkgs, ... }: {
+  nixos.modules.balaur = { pkgs, ... }: {
     services.kmscon = {
       enable = true;
       # kmscon 10.1.3 over the 10.1.2 our pinned nixpkgs ships: backported

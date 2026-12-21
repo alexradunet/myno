@@ -1,7 +1,7 @@
 # User accounts.
 { ... }:
 {
-  nixos.modules.host = { pkgs, ... }: {
+  nixos.modules.common = { pkgs, ... }: {
     users.users.alex = {
       isNormalUser = true;
       description = "alex";

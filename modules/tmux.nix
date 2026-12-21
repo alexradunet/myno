@@ -7,7 +7,7 @@
 # default is 24h, which balaur-os kept; the NixOS module default is 12h).
 { ... }:
 {
-  nixos.modules.host = { pkgs, ... }: {
+  nixos.modules.common = { pkgs, ... }: {
     programs.tmux = {
       enable = true;
       # tmux 3.8a, the bugfix release over the 3.8 our pinned nixpkgs

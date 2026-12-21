@@ -39,7 +39,7 @@
 # with whatever model is being tested) and no model downloaded by the config.
 { ... }:
 {
-  nixos.modules.host = { pkgs, ... }:
+  nixos.modules.balaur = { pkgs, ... }:
     let
       shadercTree = pkgs.runCommand "llama-cpp-vulkan-shaderc-tree" { } ''
         mkdir -p $out

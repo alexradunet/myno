@@ -16,7 +16,7 @@
 # the same trust level as the console itself.
 { ... }:
 {
-  nixos.modules.host = { pkgs, ... }: {
+  nixos.modules.balaur = { pkgs, ... }: {
     # /dev/uinput for ydotoold; the node only exists once the module loads.
     boot.kernelModules = [ "uinput" ];
 

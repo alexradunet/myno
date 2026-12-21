@@ -1,7 +1,7 @@
 # Locale: time zone, language and keymap.
 { ... }:
 {
-  nixos.modules.host = {
+  nixos.modules.common = {
     time.timeZone = "Europe/Bucharest";
 
     i18n.defaultLocale = "en_US.UTF-8";

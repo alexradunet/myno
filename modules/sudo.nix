@@ -1,7 +1,7 @@
 # Sudo: members of the wheel group run sudo without a password.
 { ... }:
 {
-  nixos.modules.host = {
+  nixos.modules.common = {
     security.sudo.wheelNeedsPassword = false;
   };
 }

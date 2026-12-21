@@ -21,7 +21,7 @@
 # After login the service starts on its own (wantedBy default.target).
 { ... }:
 {
-  nixos.modules.host = { config, lib, ... }:
+  nixos.modules.balaur = { config, lib, ... }:
     let
       llamaPkg = builtins.head (builtins.filter
         (p: lib.hasPrefix "llama-cpp" (p.pname or ""))

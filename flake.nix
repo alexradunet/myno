@@ -1,7 +1,7 @@
 # Entry point. Every other .nix file in this flake (under ./modules)
 # is a top-level module of the dendritic pattern, auto-imported below.
 {
-  description = "NixOS configuration of alex (dendritic pattern)";
+  description = "NixOS configurations of alex — balaur (headless server) and zmeu (laptop) — dendritic pattern";
 
   inputs = {
     # Pinned to the exact revision this machine currently runs,

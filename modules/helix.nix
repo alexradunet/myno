@@ -8,7 +8,7 @@
 # symlink, which was left out of scope. Until then hx runs with defaults.
 { ... }:
 {
-  nixos.modules.host = { pkgs, ... }: {
+  nixos.modules.common = { pkgs, ... }: {
     users.users.alex.packages = [ pkgs.helix ];
     environment.sessionVariables = {
       EDITOR = "hx";

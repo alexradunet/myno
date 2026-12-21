@@ -1,6 +1,10 @@
 # Top-level module of the "nixos" class.
 # Declares where lower-level NixOS modules are stored, and assembles
 # this flake's NixOS configurations from them.
+#
+# Each host is assembled from two module attributes:
+#   nixos.modules.common  — shared across all hosts
+#   nixos.modules.<name>  — host-specific (balaur, zmeu, ...)
 { inputs, config, ... }:
 let
   lib = inputs.nixpkgs.lib;
@@ -12,7 +16,18 @@ in
     description = "Named NixOS modules. Several files may contribute to the same name; their values merge.";
   };
 
-  config.flake.nixosConfigurations.nixos = lib.nixosSystem {
-    modules = [ config.nixos.modules.host ];
+  config.flake.nixosConfigurations = {
+    balaur = lib.nixosSystem {
+      modules = [
+        config.nixos.modules.common
+        config.nixos.modules.balaur
+      ];
+    };
+    zmeu = lib.nixosSystem {
+      modules = [
+        config.nixos.modules.common
+        config.nixos.modules.zmeu
+      ];
+    };
   };
 }

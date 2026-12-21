@@ -3,7 +3,7 @@
 # WireGuard, so key-only auth is not required.
 { ... }:
 {
-  nixos.modules.host = {
+  nixos.modules.common = {
     services.openssh = {
       enable = true;
       settings.PasswordAuthentication = true;

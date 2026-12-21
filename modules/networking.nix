@@ -1,7 +1,7 @@
 # Networking.
 { ... }:
 {
-  nixos.modules.host = {
+  nixos.modules.common = {
     networking.networkmanager.enable = true;
   };
 }

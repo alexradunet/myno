@@ -60,17 +60,17 @@ just version bumps. Propose only; wait for confirmation before editing.
   with `hash = pkgs.lib.fakeHash;` and copying the "got:" hash from the
   mismatch error, then rebuild to confirm it compiles.
 - Verify any change end-to-end before proposing it as done:
-  `nix build .#nixosConfigurations.nixos.config.<attr>` for the package, and
-  `nixos-rebuild build --flake .#nixos` for the whole system.
+  `nix build .#nixosConfigurations.balaur.config.<attr>` for the package, and
+  `nixos-rebuild build --flake .#balaur` for the whole system.
 
 ## 4. Applying (only with explicit approval)
 
 - This session runs **inside the console being reconfigured** (kmscon on tty1
   → tmux → vibe). Before any `switch`, run
-  `sudo -n nixos-rebuild dry-activate --flake .#nixos` and check the unit list:
+  `sudo -n nixos-rebuild dry-activate --flake .#balaur` and check the unit list:
   if kmscon, getty or the tmux server would restart, warn the user first.
 - The working invocation is
-  `sudo -n nixos-rebuild switch --flake /home/alex/balaur#nixos`
+  `sudo -n nixos-rebuild switch --flake /home/alex/balaur#balaur`
   (plain `nixos-rebuild switch` without `--flake` and without sudo fails:
   it ignores the flake and activation needs root via systemd-run).
 - Never commit or push without being asked. Commit style: short imperative
@@ -79,8 +79,10 @@ just version bumps. Propose only; wait for confirmation before editing.
 ## Repo conventions
 
 - Dendritic pattern: every `.nix` under `modules/` is auto-imported; file
-  paths name features. `nixos.modules.host` aggregates the NixOS config;
-  modules that need `pkgs` use `nixos.modules.host = { pkgs, ... }: { ... }`.
+  paths name features. Hosts are assembled from `nixos.modules.common`
+  (shared) + `nixos.modules.<host>` (specific: `balaur`, `zmeu`).
+  Modules that need `pkgs` use `nixos.modules.common = { pkgs, ... }: { ... }`
+  or `nixos.modules.balaur = { pkgs, ... }: { ... }`.
 - Settings with dedicated NixOS options live in `modules/*.nix`; raw program
   config lives in sibling files (`tmux.conf`) pulled in via `builtins.readFile`.
 - Comments explain *why*, including what was deliberately not done.

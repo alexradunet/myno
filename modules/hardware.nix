@@ -1,7 +1,7 @@
 # Hardware scan results (from nixos-generate-config).
 { ... }:
 {
-  nixos.modules.host = { config, lib, modulesPath, ... }: {
+  nixos.modules.balaur = { config, lib, modulesPath, ... }: {
     imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
     boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "thunderbolt" "usbhid" "uas" "sd_mod" ];

@@ -3,7 +3,7 @@
 # `vibe` command is always available.
 { inputs, ... }:
 {
-  nixos.modules.host = { pkgs, ... }: {
+  nixos.modules.common = { pkgs, ... }: {
     nixpkgs.overlays = [ inputs.mistral-vibe.overlays.default ];
     users.users.alex.packages = [ pkgs.mistral-vibe ];
   };

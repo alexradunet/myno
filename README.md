@@ -19,6 +19,28 @@ modules/           one feature per file, auto-imported recursively (dendritic pa
 
 `flake.nix` contains a tiny `importTree` function: every `.nix` file under `modules/`, recursively, becomes a top-level module. File paths only name features — there is no registry, no manual import list, nothing to keep in sync.
 
+## Hosts
+
+Two NixOS configurations are assembled from the modules:
+
+| Host     | Machine                                      | Rebuild command                          |
+|----------|----------------------------------------------|------------------------------------------|
+| `balaur` | Headless server (Ryzen AI 9 HX 370, Radeon 890M) | `sudo nixos-rebuild switch --flake .#balaur` |
+| `zmeu`   | Laptop (hardware config pending install)     | `sudo nixos-rebuild switch --flake .#zmeu`   |
+
+Each host is assembled from two module attributes:
+
+- **`nixos.modules.common`** — shared across all hosts: nix settings, locale, users, sudo, networking, boot, ssh, tmux, helix, mistral-vibe, barec.
+- **`nixos.modules.<host>`** — host-specific: identity (`balaur.nix`, `zmeu.nix`), hardware scan, graphics, kmscon, llama-cpp, llama-server, remote access.
+
+A file contributes to a host by setting `nixos.modules.<host> = { ... };` or to all hosts via `nixos.modules.common = { ... };`. Several files may contribute to the same attribute; their values merge.
+
+### Adding a new host
+
+1. Create `modules/<name>.nix` with `nixos.modules.<name> = { networking.hostName = "<name>"; system.stateVersion = "26.11"; nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux"; };`
+2. Add `<name> = lib.nixosSystem { modules = [ config.nixos.modules.common config.nixos.modules.<name> ]; };` to `config.flake.nixosConfigurations` in `modules/nixos.nix`.
+3. After installing, run `nixos-generate-config` on the new machine and port the hardware scan into `modules/<name>.nix` (or a separate `modules/<name>-hardware.nix`).
+
 ## The agent
 
 The official AI agent for this configuration is [barec](https://github.com/alexradunet/barec) — an extremely minimal, low-footprint agent harness: one small C program that gives a local model a shell and gets out of the way. It embodies the same principle as this repo: a Unix tool, not a platform.
@@ -28,5 +50,9 @@ It is installed declaratively like any other package: `modules/barec.nix` import
 ## Rebuild
 
 ```sh
-sudo nixos-rebuild switch --flake .#
+# balaur (this desktop)
+sudo nixos-rebuild switch --flake .#balaur
+
+# zmeu (laptop, after installation)
+sudo nixos-rebuild switch --flake .#zmeu
 ```

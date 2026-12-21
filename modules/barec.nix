@@ -5,7 +5,7 @@
 # the same way mistral-vibe is installed.
 { inputs, ... }:
 {
-  nixos.modules.host = { ... }: {
+  nixos.modules.common = { ... }: {
     imports = [ inputs.barec.nixosModules.default ];
     programs.barec.enable = true;
   };

@@ -13,7 +13,7 @@
 # stage 2, after udev has already bound the driver).
 { ... }:
 {
-  nixos.modules.host = { ... }: {
+  nixos.modules.balaur = { ... }: {
     hardware.graphics.enable = true;
   };
 }
