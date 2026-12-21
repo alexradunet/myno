@@ -3,9 +3,9 @@
 # /dev/dri/card1 exists, device/driver symlink points at amdgpu, firmware
 # loads), so the kernel side needs nothing. What was missing is the
 # userspace: Mesa DRI + Vulkan (RADV) drivers under /run/opengl-driver,
-# which is what hardware.graphics.enable provides — without it, chromium's
-# GPU process failed EGL init ("Failed to get system egl display") and
-# MESA-LOADER found no dri_gbm.so.
+# which is what hardware.graphics.enable provides — modules/llama-cpp.nix
+# needs them for its Vulkan build (layers offload to the iGPU through
+# RADV on the render node).
 # Versions: pinned nixpkgs ships mesa 26.3.2 (upstream latest stable is
 # 26.3.1) and kernel 6.18 — both new enough for gfx1103.
 # Deliberately not done: hardware.graphics.enable32Bit (no 32-bit apps or
