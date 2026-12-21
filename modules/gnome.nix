@@ -9,7 +9,7 @@
 # default GNOME app suite (epiphany, gnome-console, gnome-text-editor, loupe,
 # showtime, papers, calculator, maps, weather, ...) is not installed.
 # Nautilus is added back explicitly — it is the one core app we keep.
-# Replacement apps live in their own modules: ghostty.nix, chromium.nix,
+# Replacement apps live in their own modules: kitty.nix, chromium.nix,
 # protonvpn.nix.
 { ... }:
 {
