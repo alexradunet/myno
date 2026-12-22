@@ -1,11 +1,7 @@
 {
   "nodes": {
     "barec": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
+      "flake": false,
       "locked": {
         "lastModified": 1797948839,
         "narHash": "sha256-CyzqRiW4wRviyxc3KFYMffpm8HGBk/ozRrqwHjDoums=",

@@ -13,12 +13,12 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     # Mistral Vibe CLI, pinned from the upstream repo's own flake.
     mistral-vibe.url = "github:mistralai/mistral-vibe";
-    # barec, the minimal agent harness this config is built around, from its
-    # upstream repo, which carries its Nix packaging (flake.nix with the
-    # package, dev shell, overlay and NixOS module). It follows this flake's
-    # nixpkgs, so no second nixpkgs is locked.
-    barec.url = "github:alexradunet/barec/bc1c38e5b6ad6af060d24ae60d6a4b91b3e6a285";
-    barec.inputs.nixpkgs.follows = "nixpkgs";
+    # barec, the minimal agent harness this config is built around: plain
+    # source, packaged in modules/barec.nix.
+    barec = {
+      url = "github:alexradunet/barec/bc1c38e5b6ad6af060d24ae60d6a4b91b3e6a285";
+      flake = false;
+    };
   };
 
   outputs = inputs@{ flake-parts, ... }:
