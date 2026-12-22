@@ -7,6 +7,9 @@
     # Pinned to the exact revision this machine currently runs,
     # so the first rebuild from here changes nothing.
     nixpkgs.url = "github:NixOS/nixpkgs/278fc0985ac9e8660f513971a9192699f0b63dd1";
+    # Newer nixpkgs revision used only for claude-code, so it can move
+    # ahead of the system pin (this rev ships claude-code 2.1.354).
+    nixpkgs-claude.url = "github:NixOS/nixpkgs/d022070fc88bfeedd76055b831a9edb7cea74d7e";
     flake-parts.url = "github:hercules-ci/flake-parts";
     # Mistral Vibe CLI, pinned from the upstream repo's own flake.
     mistral-vibe.url = "github:mistralai/mistral-vibe";

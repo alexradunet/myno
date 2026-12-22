@@ -92,6 +92,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-claude": {
+      "locked": {
+        "lastModified": 1797921906,
+        "narHash": "sha256-37kTysM8Icjl1EOo53db+BmBgnHPut3+qdYK7PysKvc=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "d022070fc88bfeedd76055b831a9edb7cea74d7e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "d022070fc88bfeedd76055b831a9edb7cea74d7e",
+        "type": "github"
+      }
+    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1795928076,
@@ -178,7 +194,8 @@
         "barec": "barec",
         "flake-parts": "flake-parts",
         "mistral-vibe": "mistral-vibe",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_2",
+        "nixpkgs-claude": "nixpkgs-claude"
       }
     },
     "uv2nix": {
