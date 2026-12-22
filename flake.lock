@@ -3,17 +3,17 @@
     "barec": {
       "flake": false,
       "locked": {
-        "lastModified": 1797948839,
-        "narHash": "sha256-CyzqRiW4wRviyxc3KFYMffpm8HGBk/ozRrqwHjDoums=",
+        "lastModified": 1797969943,
+        "narHash": "sha256-5MQcdYZzlMuJdGpQlpAbYHk6sEmoQ2lJKb/8AMlNxsg=",
         "owner": "alexradunet",
         "repo": "barec",
-        "rev": "bc1c38e5b6ad6af060d24ae60d6a4b91b3e6a285",
+        "rev": "e8528ed1133cff9386e96176022e1c68d35f788e",
         "type": "github"
       },
       "original": {
         "owner": "alexradunet",
         "repo": "barec",
-        "rev": "bc1c38e5b6ad6af060d24ae60d6a4b91b3e6a285",
+        "rev": "e8528ed1133cff9386e96176022e1c68d35f788e",
         "type": "github"
       }
     },

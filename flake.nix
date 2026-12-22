@@ -16,7 +16,7 @@
     # barec, the minimal agent harness this config is built around: plain
     # source, packaged in modules/barec.nix.
     barec = {
-      url = "github:alexradunet/barec/bc1c38e5b6ad6af060d24ae60d6a4b91b3e6a285";
+      url = "github:alexradunet/barec/e8528ed1133cff9386e96176022e1c68d35f788e";
       flake = false;
     };
   };

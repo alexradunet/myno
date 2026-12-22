@@ -1,7 +1,7 @@
 # llama-server as a systemd user service, so barec has a server to talk to
-# the moment it opens. barec's default api_base is already
-# http://localhost:8080/v1 (src/config.c), matching --port 8080 below, so
-# ~/.config/barec/config.json needs no server entry.
+# the moment it opens. barec has no default server: to use this one, set in
+# ~/.config/barec/config.json "api_base": "http://localhost:8080/v1" (--port
+# 8080 below) and "context_window", which barec does not ask the server for.
 #
 # The service reuses whatever llama-cpp package modules/llama-cpp.nix puts
 # in alex's profile (currently their v1.2.0 Vulkan override), so the two

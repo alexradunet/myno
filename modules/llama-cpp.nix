@@ -1,5 +1,5 @@
-# llama.cpp: the local inference server barec (this config's official agent,
-# see modules/barec.nix) talks to — barec's README starts it as
+# llama.cpp: a local inference server barec (this config's official agent,
+# see modules/barec.nix) can talk to, started as
 #   llama-server -m <model>.gguf --jinja -c 131072 --port 8080
 # Vulkan build (pkgs.llama-cpp-vulkan) so layers offload to the Radeon 890M
 # iGPU: on this APU Vulkan roughly doubles tok/s over CPU-only, and with
