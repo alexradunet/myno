@@ -53,7 +53,7 @@ Two NixOS configurations are assembled from the modules:
 
 Each host is assembled from two module attributes:
 
-- **`nixos.modules.common`** — shared across all hosts: nix settings, locale, users, sudo, networking, boot, ssh, tmux, helix, mistral-vibe, barec.
+- **`nixos.modules.common`** — shared across all hosts: nix settings, locale, users, sudo, networking, boot, ssh, tmux, helix, mistral-vibe, claude-code, barec.
 - **`nixos.modules.<host>`** — host-specific: identity (`balaur.nix`, `zmeu.nix`), hardware scan, graphics, kmscon, llama-cpp, llama-server, remote access.
 
 A file contributes to a host by setting `nixos.modules.<host> = { ... };` or to all hosts via `nixos.modules.common = { ... };`. Several files may contribute to the same attribute; their values merge.
